@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Website - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #007bff, #00c9ff);
+            color: #222;
+        }
+
+        /* top navigation */
+        .top-nav {
+            width: 100%;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            color: #eaf4ff;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #ffffff;
+            color: #007bff;
+        }
+
+        /* hero area */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 15px 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 35px 35px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            width: 220%;
+            height: 220%;
+            background: radial-gradient(circle at top left, rgba(0,123,255,0.15), transparent 60%);
+            top: -60%;
+            left: -50%;
+            z-index: -1;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            color: #1f2933;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #52606d;
+            margin-bottom: 15px;
+        }
+
+        p.description {
+            font-size: 13px;
+            color: #6c7a89;
+            margin-bottom: 22px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: #ffffff;
+            box-shadow: 0 6px 12px rgba(0, 123, 255, 0.35);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #007bff;
+            border: 1px solid #cfd9e6;
+        }
+
+        .btn-hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        /* footer */
+        footer {
+            text-align: center;
+            color: #eaf4ff;
+            font-size: 12px;
+            padding-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .top-nav {
+                padding: 10px 15px;
+            }
+
+            .card {
+                padding: 25px 20px 28px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="logo">My Personal Website</div>
+        <nav class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="resume.html">Resume</a>
+            <a href="biodata.html">Bio-data</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="card">
+            <!-- put your own photo file here -->
+            <img src="myphoto.jpg" alt="My Photo" class="profile-pic">
+
+            <!-- you can change the name & text -->
+            <h1>Rohith R G</h1>
+            <p class="tagline">Student • Web Development Enthusiast</p>
+            <p class="description">
+                Welcome to my personal website. Here you can view my Resume and Bio-data,
+                including my skills, education, and personal details.
+            </p>
+
+            <div class="buttons">
+                <a href="resume.html" class="btn btn-primary">View Resume</a>
+                <a href="biodata.html" class="btn btn-secondary">View Bio-data</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Rohith R G · All rights reserved
+    </footer>
+
+    <script>
+        // fade-in animation for card
+        $(document).ready(function () {
+            $(".card").css("opacity", 0).animate({ opacity: 1, top: "0px" }, 700);
+
+            // button hover animation
+            $(".btn").hover(
+                function () { $(this).addClass("btn-hover"); },
+                function () { $(this).removeClass("btn-hover"); }
+            );
+        });
+    </script>
+</body>
+</html>
